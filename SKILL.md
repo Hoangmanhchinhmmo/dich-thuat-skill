@@ -1,6 +1,6 @@
 ---
 name: dich-thuat
-description: "Dịch và hiệu đính đa ngôn ngữ cho văn bản, tài liệu, app và phụ đề. Chuyển thể SRT Trung sang bối cảnh Nhật, khóa ánh xạ và timecode. Dựng phim minh họa 16:9 với VOICEVOX Nhật, phụ đề Nhật–Việt, cảnh Toàn–Trung–Cận và nhạc nền theo diễn biến. Dựng timeline CapCut PC bằng capcut-mate, tranh Z-Image Turbo local và nhạc MusicVAE local."
+description: "Dịch, hiệu đính đa ngôn ngữ và chuyển thể phụ đề Trung–Nhật, khóa ánh xạ và timecode. Dựng phim minh họa 16:9: Codex thiết kế hồ sơ nhân vật và nhiều góc máy; Z-Image Turbo local sinh toàn bộ ảnh từ bộ mẫu nhân vật đã kiểm. Thoại VOICEVOX Nhật, phụ đề Nhật–Việt, nhạc MusicVAE local và một timeline tổng CapCut PC bằng capcut-mate, không tự render."
 ---
 
 # Dịch thuật đa ngôn ngữ
@@ -8,6 +8,8 @@ description: "Dịch và hiệu đính đa ngôn ngữ cho văn bản, tài li�
 Thực hiện bản dịch hoàn chỉnh bằng khả năng ngôn ngữ của Codex; không yêu cầu API key hay dịch vụ trả phí cho việc dịch thông thường.
 
 ## Dựng phim bằng CapCut PC
+
+Với chế độ Z-Image, thực hiện [nhân vật trước, nhiều góc máy sau](references/zimage-character-first.md). **Codex thiết kế hồ sơ, prompt và kiểm hình; Z-Image Turbo local sinh toàn bộ ảnh**, gồm cả bộ mẫu nhân vật. Tạo và kiểm bộ mẫu trước khi sinh cảnh hàng loạt, dùng chung phiên bản hồ sơ qua các tập. Kiểm khả năng truyền ảnh tham chiếu thực tế của runtime; prompt/seed giống nhau không bảo đảm đồng nhất khuôn mặt. Crop hoặc pan trên một ảnh không được tính là góc nhìn mới. Lựa chọn phương pháp khác rõ ràng của người dùng vẫn được ưu tiên.
 
 Khi người dùng yêu cầu dựng phim chuyển thể, dựng tiếp một tập, hoặc xuất bản Yokohama như tập 02, thực hiện [quy trình phim 16:9](references/phim-16x9.md) theo đầu ra đã yêu cầu. Nếu người dùng chỉ yêu cầu timeline, dừng ở dự án chỉnh sửa được và QA, tuyệt đối không render MP4. Chế độ chỉ dịch SRT và chế độ xuất phụ đề dọc tiếp tục dùng các mục tương ứng bên dưới.
 
@@ -21,7 +23,7 @@ Khi ghép nhiều tập, mặc định **bỏ thẻ kết “Còn tiếp / つ�
 
 Khi người dùng chọn chuyển khung hình video gốc sang tranh màu (img2img), dùng [pipeline ảnh từ video chạy local](references/source-img2img-local.md): TransNetV2 phát hiện chuyển cảnh, chọn thêm khung theo thay đổi hình ảnh, Qwen3-VL local mô tả, Z-Image Turbo local chuyển màu, rồi dựng CapCut PC với thời gian đã ánh xạ theo thoại. Không yêu cầu Codex viết prompt cho từng ảnh. Giữ cache, kiểm contact sheet và chỉ sửa ngoại lệ. Mức 0,70 là preset thử đã chọn, không phải bảo đảm khóa khuôn mặt. Thử một tập tạo draft riêng; chỉ nhập vào master sau khi bản thử được chọn, không tự thay master đang chỉnh.
 
-Mặc định dựng **tất cả tập của cùng một phim nối tiếp trong một timeline tổng CapCut PC** để người dùng chỉnh sửa và, khi yêu cầu, render một lượt. Thư mục và draft từng tập là tài nguyên/bản trung gian để QA và phục hồi; không coi các project rời là đầu ra cuối của series. Với phim đang làm, ghép 37 tập đã dựng theo thứ tự 01–37; không tự tiếp tục sản xuất các tập đã được yêu cầu dừng.
+Mặc định dựng **tất cả tập của cùng một phim nối tiếp trong một timeline tổng CapCut PC** để người dùng chỉnh sửa và, khi yêu cầu, render một lượt. Thư mục và draft từng tập là tài nguyên/bản trung gian để QA và phục hồi; không coi các project rời là đầu ra cuối của series. Lấy phạm vi tập từ yêu cầu hiện hành và inventory, không dùng số tập cố định của dự án trước. Không tự tiếp tục sản xuất các tập đã được yêu cầu dừng; yêu cầu sửa skill hoặc tạo nhánh Git không tự khởi động lại sản xuất phim.
 
 Tập mới đã QA được nối sau điểm kết thúc thực tế của bản master đang chỉnh sửa. Giữ các lớp ảnh Z-Image, keyframe/crop, thoại VOICEVOX, cue MusicVAE và phụ đề Nhật–Việt chỉnh sửa riêng; không dùng MP4 phẳng. Sao lưu và tạo phiên bản master mới trước khi cập nhật; lấy bản native hiện tại làm gốc, không xây lại phần người dùng đã chỉnh từ snapshot cũ. Ghi sổ tập, phiên bản nguồn và mốc bắt đầu/kết thúc để chống nối trùng. Chỉ tách project đầu ra theo tập khi người dùng yêu cầu. **Ghép timeline không đồng nghĩa được phép render**: chỉ export khi có yêu cầu xuất video rõ ràng. Đọc [quy trình master](references/capcut-pc-master.md).
 

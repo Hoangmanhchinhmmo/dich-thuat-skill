@@ -23,6 +23,8 @@ API còn hỗ trợ video/sticker/effect/filter/mask/beauty/text style; các API
 
 ## Chuỗi thực hiện
 
+Với tranh Z-Image, hoàn thành [bộ mẫu nhân vật và kiểm nhiều góc máy](zimage-character-first.md) trước khi dựng hàng loạt. Snapshot dựng phải truy được phiên bản nhân vật, trang phục và ảnh tham chiếu của từng ảnh. Keyframe/crop vẫn chỉnh sửa riêng trong CapCut nhưng không được báo thành ảnh hoặc góc nhìn mới.
+
 1. Đối chiếu nguồn bằng caption/fullframe/audio, khóa mapping, ledger và episode.json. ASR/OCR thô không phải nguồn đã duyệt. Kiểm hình mới Z-Image, giới tính/nhân vật, quần áo, vị trí, props và các thời điểm thông tin được tiết lộ.
 2. prepare_capcut_audio.py tạo VOICEVOX và timeline sau giãn thoại. musicvae_arrange.py dùng mốc nguồn rồi warp sang timeline mới. prepare_pc_audio_package.py tách WAV từng câu/cue, xác minh tái ghép thoại byte-exact. QA số không thay nghe duyệt.
 3. Dùng scripts/build_pc_timeline.py trong skill; bản tại gốc series đang chạy được giữ để tái lập các phiên bản cũ. Chỉ 6 API authoring được allowlist; asset phục vụ bằng HTTP loopback có whitelist, HEAD/GET, tắt server sau khi tải xong. Không upload cloud.

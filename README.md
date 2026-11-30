@@ -2,6 +2,12 @@
 
 Skill Codex cho dịch thuật, chuyển thể phụ đề Trung → Nhật, thoại VOICEVOX Nhật, phụ đề Nhật–Việt và dựng timeline CapCut PC bằng capcut-mate local.
 
+## Nhánh Z-Image: nhân vật trước, nhiều góc máy sau
+
+Nhánh `feature/zimage-character-consistency` bổ sung [quy trình thiết kế nhân vật và nhiều góc máy](references/zimage-character-first.md). Codex thiết kế hồ sơ/prompt và kiểm hình; **Z-Image Turbo local sinh toàn bộ ảnh**, gồm bộ mẫu nhân vật. Kiểm một nhóm góc thử trước khi sinh hàng loạt, giữ hồ sơ chung qua các tập và phân biệt góc nhìn mới với crop.
+
+Đây là cập nhật hướng dẫn quy trình, chưa phải bộ ảnh nhân vật mới hay kết quả kiểm độ nhất quán trên một phim mới. Runtime/model không được bổ sung khả năng khóa danh tính chỉ bằng việc cập nhật skill; phải kiểm đầu vào ảnh tham chiếu và hình thực tế trước khi báo đạt. Các chế độ img2img/AnimeGAN/Filter D chỉ dùng khi người dùng chọn tương ứng.
+
 ## Quy tắc đầu ra
 
 - Mặc định tạo timeline chỉnh sửa được trên CapCut PC; chỉ render khi người dùng yêu cầu rõ ràng.
@@ -16,7 +22,7 @@ Hướng dẫn chính: [SKILL.md](SKILL.md). Quy trình PC: [timeline](reference
 Trên máy chưa có thư mục skill:
 
 ```powershell
-git clone https://github.com/Hoangmanhchinhmmo/dich-thuat-skill.git "$env:USERPROFILE\.codex\skills\dich-thuat"
+git clone --branch feature/zimage-character-consistency https://github.com/Hoangmanhchinhmmo/dich-thuat-skill.git "$env:USERPROFILE\.codex\skills\dich-thuat"
 ```
 
 Repo riêng tư cần quyền truy cập tài khoản GitHub. Nếu thư mục đã tồn tại, sao lưu/đối chiếu trước; không chép đè cấu hình hoặc thay đổi local.

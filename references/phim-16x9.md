@@ -38,12 +38,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $filmTool prepare .\source.z
 
 ## 3. Tạo tranh và dựng cỡ cảnh
 
+Trước khi sinh cảnh, đọc [quy trình nhân vật và nhiều góc máy](zimage-character-first.md). Codex thiết kế hồ sơ dùng chung cho series; Z-Image Turbo local tạo ảnh mẫu nhân vật, biến thể tuổi/trang phục và toàn bộ tranh cảnh. Kiểm bộ mẫu cùng một nhóm góc máy thử trước khi chạy hàng loạt. Lưu phiên bản hồ sơ, ảnh tham chiếu và provenance; không đổi khuôn mặt theo từng tập. Dữ liệu thiết kế bổ sung nằm cạnh `episode.json`, không thay schema mà builder đang đọc.
+
 Codex lập danh sách các địa điểm, hành động, vật chứng và phản ứng chính, chia thành các cú máy trước khi tạo tranh. Lưu ảnh tham chiếu nhân vật, prompt, đồ mặc, tay cầm đạo cụ, vị trí bàn và hướng nhìn trong thư mục dự án. Dùng Z-Image Turbo local cho tranh mới 16:9, kế thừa runtime/model đã kiểm trên máy. RTX 3060 12 GB hiện tại dùng Q5_K_M đã cài; lưu seed, prompt, tham số và log thực chạy. Không tải model trùng hoặc khởi chạy thêm worker GPU khi worker hiện có đang hoạt động. Chọn ngân sách bộ nhớ theo tải thực tế; chỉ báo tối ưu hiệu quả sau khi đo. Nếu thiếu runtime, kiểm môi trường và nguồn model trước khi cài; không tự chuyển sang dịch vụ ảnh cloud. Nguồn video chỉ phục vụ đọc thoại, hiểu diễn biến và đối chiếu. Danh sách đầu vào của trình dựng chỉ gồm tranh tĩnh và âm thanh được tạo riêng.
 
 - Toàn cảnh mở địa điểm mới hoặc xác lập vị trí nhân vật. Ví dụ toàn quán trước cuộc gọi, toàn bàn khi nhân viên đến.
 - Trung cảnh mang lượt thoại và tương tác. Đổi góc theo người nói hoặc người nghe đang phản ứng; giữ trục nhìn, sắc sáng và tư thế liên tục.
 - Cận/đặc tả cho chi tiết quyết định hoặc phản ứng: món cua khi Naoki đọc giá, mặt Yui khi hỏi ai sẽ trả tiền. Nếu crop làm mất mắt, tay, đạo cụ hoặc vỡ nét, tạo tranh gần riêng. Chừa khoảng đặt phụ đề ở chân khung.
 - Mỗi cú dùng một tranh; có thể giữ tĩnh hoặc thêm chuyển động crop chậm bằng keyframe native. Kiểm cả crop đầu và cuối, không cắt mất mặt/tay/đạo cụ cần thiết. Ghi lý do của từng cú và xem bảng tranh liền nhau để phát hiện nhảy trục, nhầm người hoặc mâu thuẫn hành động. Nhịp dựng đi theo câu chuyện; số tranh, số cú và số đoạn nhạc tùy tập.
+- Tăng ảnh theo lượt thoại, phản ứng, hành động và thay đổi thông tin. Tạo góc nhìn riêng khi cần đổi phối cảnh; không thay thế cả chuỗi đảo góc bằng nhiều crop của một ảnh. Báo riêng số ảnh sinh mới, góc nhìn mới, ảnh tái dùng và clip crop; điều chỉnh nhịp sau giãn thoại trước khi bàn giao.
 - Kiểm tra chữ trên hóa đơn và điện thoại bằng mắt. Với đạo cụ cần đúng tuyệt đối, đặt chữ Nhật có thể kiểm soát ở lớp đồ họa trước khi xuất tranh cuối.
 
 ## 4. Chuẩn bị thoại và phối nhạc
