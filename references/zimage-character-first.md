@@ -33,6 +33,16 @@ Không tuyên bố đồng nhất chỉ vì request thành công. Nếu thử đ
 
 ## 3. Storyboard có nhiều góc nhìn thật
 
+### Khi sinh từng góc không giữ được nhận diện
+
+Thử một bảng turnaround chung gồm chính diện, ba phần tư và nghiêng trong cùng ảnh. Codex kiểm từng panel; ghi **hướng nhìn thực tế**, vì model có thể vẽ nghiêng trái dù prompt yêu cầu phải. Nếu chọn bảng này thay chân dung đầu tiên, khóa thành phiên bản nhận diện mới, không trộn hai mẫu khác mặt. Tách panel để tham chiếu không được tính là thêm ảnh model sinh. Bảng chung vẫn cần QA, không phải cơ chế bảo đảm danh tính.
+
+Với cảnh cận tĩnh, có thể thử: Z-Image sinh phông hoàn chỉnh không người → ghép **nguyên panel nhân vật** đã chọn vào bố cục bằng xử lý local → Z-Image img2img mức biến đổi thấp để hòa nét. Lưu hash cả phông/panel và phép crop, mask, scale, paste. Đây là điều kiện pixel từ ảnh ghép, không phải adapter khóa khuôn mặt, góc 3D mới hay cách giải quyết mọi hành động. Không thay đầu/mặt thủ công khi góc và mốc khuôn mặt lệch nhau.
+
+Trong pilot local, bảng 1536×768 và hòa nét cảnh 1024×576 ở mức 0,40 cho kết quả cận tĩnh tốt hơn ảnh tham chiếu đặt trên nền trống. Đây chỉ là cấu hình thử: canvas trống có thể còn mảng trắng; mép bust có thể lơ lửng nếu không ra ngoài khung; đạo cụ/tay có thể sai. Kiểm đủ các lỗi này và sự thay đổi mặt/phông trước khi chọn. Chưa suy từ hai cảnh cận đạt sang toàn thân, đổi đồ, tương tác hai người hay cả series. Không đưa script hoặc manifest thử đã loại vào queue mặc định.
+
+### Lập cú máy theo diễn biến
+
 Chia cảnh theo thay đổi địa điểm, thời điểm, hành động và thông tin. Với mỗi cảnh, lập vị trí nhân vật, hướng nhìn và trục máy trước khi viết shot. Chọn các góc có tác dụng kể chuyện:
 
 - Toàn cảnh xác lập không gian và vị trí.
