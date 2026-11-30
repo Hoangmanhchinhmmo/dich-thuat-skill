@@ -1,0 +1,17 @@
+[Script Info]
+Title: Japanese and Vietnamese - Mincho 16:9
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Current,Noto Serif CJK JP,80,&H003DDDFF,&H003DDDFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3.4,1.0,5,54,54,0,1
+Style: Vietnamese,Noto Serif CJK JP,51,&H0069E8FF,&H0069E8FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,1.8,0.6,5,54,54,0,1
+Style: Band,Noto Serif CJK JP,20,&H001C1915,&H001C1915,&H001C1915,&H001C1915,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

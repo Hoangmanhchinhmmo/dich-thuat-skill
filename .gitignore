@@ -1,0 +1,30 @@
+# Configuration belongs to each machine.
+/windows-runtime.json
+*.local.json
+.env
+.env.*
+!.env.example
+
+# Local history and generated files.
+.backups/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+runtime/
+models/
+output/
+*.log
+*.tmp
+*.bak
+*.building.*
+.DS_Store
+Thumbs.db
+
+# Credentials must never be committed.
+credentials*.json
+*token*.json
+*.pem
+*.key

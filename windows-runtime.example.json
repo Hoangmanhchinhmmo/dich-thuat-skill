@@ -1,0 +1,23 @@
+{
+  "voicevox": "C:/Program Files/VOICEVOX/vv-engine/run.exe",
+  "python": "C:/Python312/python.exe",
+  "ffmpeg": "C:/Tools/ffmpeg/bin/ffmpeg.exe",
+  "ffprobe": "C:/Tools/ffmpeg/bin/ffprobe.exe",
+  "runtime": "configure-for-your-machine",
+  "musicvae": {
+    "node": "C:/Program Files/nodejs/node.exe",
+    "runtime": "D:/FilmRuntime/musicvae-node",
+    "checkpoint": "D:/FilmModels/musicvae-mel-2bar-small",
+    "python_numpy": "C:/Python312/python.exe",
+    "piano": "D:/FilmModels/piano-vsco2",
+    "samples": "D:/FilmRuntime/musicvae-node/samples"
+  },
+  "capcut_pc": {
+    "api": "http://127.0.0.1:30018",
+    "upstream_dir": "D:/FilmRuntime/capcut-mate",
+    "deployer": "D:/FilmRuntime/pc-deployer/pc-deployer.exe",
+    "draft_root": "C:/Users/YOUR_USER/AppData/Local/CapCut/User Data/Projects/com.lveditor.draft",
+    "default_project_prefix": "Film",
+    "mode": "timeline_only"
+  }
+}

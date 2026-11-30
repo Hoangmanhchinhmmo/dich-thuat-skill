@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dịch thuật đa ngôn ngữ"
+  short_description: "Chuyển thể và dựng phim Nhật–Việt với VOICEVOX"
+  default_prompt: "Dùng $dich-thuat để dịch nội dung tôi cung cấp, giữ đúng nghĩa, thuật ngữ và định dạng."
