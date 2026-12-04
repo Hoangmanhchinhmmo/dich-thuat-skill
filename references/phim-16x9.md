@@ -38,6 +38,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $filmTool prepare .\source.z
 
 ## 3. Tạo tranh và dựng cỡ cảnh
 
+Với nhịp phim tranh, thực hiện [nhiều góc nhìn và rút khoảng lặng](nhip-truyen-tranh.md). Kiểm nhịp sau giãn lời, bảo toàn các hành động không thoại; dùng `pacing` opt-in để đổi thời gian dựng mà giữ SRT nguồn. Lựa chọn công cụ ảnh/đầu ra hiện hành của người dùng ưu tiên hơn mặc định dưới đây.
+
 Trước khi sinh cảnh, đọc [quy trình nhân vật và nhiều góc máy](zimage-character-first.md). Codex thiết kế hồ sơ dùng chung cho series; Z-Image Turbo local tạo ảnh mẫu nhân vật, biến thể tuổi/trang phục và toàn bộ tranh cảnh. Kiểm bộ mẫu cùng một nhóm góc máy thử trước khi chạy hàng loạt. Lưu phiên bản hồ sơ, ảnh tham chiếu và provenance; không đổi khuôn mặt theo từng tập. Dữ liệu thiết kế bổ sung nằm cạnh `episode.json`, không thay schema mà builder đang đọc.
 
 Codex lập danh sách các địa điểm, hành động, vật chứng và phản ứng chính, chia thành các cú máy trước khi tạo tranh. Lưu ảnh tham chiếu nhân vật, prompt, đồ mặc, tay cầm đạo cụ, vị trí bàn và hướng nhìn trong thư mục dự án. Dùng Z-Image Turbo local cho tranh mới 16:9, kế thừa runtime/model đã kiểm trên máy. RTX 3060 12 GB hiện tại dùng Q5_K_M đã cài; lưu seed, prompt, tham số và log thực chạy. Không tải model trùng hoặc khởi chạy thêm worker GPU khi worker hiện có đang hoạt động. Chọn ngân sách bộ nhớ theo tải thực tế; chỉ báo tối ưu hiệu quả sau khi đo. Nếu thiếu runtime, kiểm môi trường và nguồn model trước khi cài; không tự chuyển sang dịch vụ ảnh cloud. Nguồn video chỉ phục vụ đọc thoại, hiểu diễn biến và đối chiếu. Danh sách đầu vào của trình dựng chỉ gồm tranh tĩnh và âm thanh được tạo riêng.

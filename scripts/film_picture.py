@@ -4,6 +4,7 @@ from PIL import Image, ImageChops, ImageFont, ImageStat
 import json
 import shutil
 import subprocess
+from film_pacing import warp
 
 
 def timestamp(frame, srt=False):
@@ -13,17 +14,6 @@ def timestamp(frame, srt=False):
     if srt:
         return f'{h:02}:{m:02}:{s:02},{ms:03}'
     return f'{h}:{m:02}:{s:02}.{ms//10:02}'
-
-
-def warp(frame, cues):
-    delta = 0
-    for c in cues:
-        if frame < c['oa']:
-            break
-        if frame < c['ob']:
-            return c['a'] + round((frame-c['oa'])*(c['b']-c['a'])/(c['ob']-c['oa']))
-        delta = c['b'] - c['ob']
-    return frame + delta
 
 
 def plain(value):

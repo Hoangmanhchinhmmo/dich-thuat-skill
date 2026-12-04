@@ -9,6 +9,8 @@ Thực hiện bản dịch hoàn chỉnh bằng khả năng ngôn ngữ của Co
 
 ## Dựng phim bằng CapCut PC
 
+Khi dựng phim tranh, tăng số ảnh/góc máy hoặc rút khoảng lặng, đọc [nhịp truyện tranh và bảo toàn nội dung](references/nhip-truyen-tranh.md). Tạo góc nhìn mới theo sự kiện, không đếm crop thành ảnh mới; rút khoảng không thoại có kiểm hành động, giữ nguyên lời và thứ tự tiết lộ. Kế thừa công cụ ảnh và đầu ra người dùng đã chọn trong chat.
+
 Với chế độ Z-Image, thực hiện [nhân vật trước, nhiều góc máy sau](references/zimage-character-first.md). **Codex thiết kế hồ sơ, prompt và kiểm hình; Z-Image Turbo local sinh toàn bộ ảnh**, gồm cả bộ mẫu nhân vật. Tạo và kiểm bộ mẫu trước khi sinh cảnh hàng loạt, dùng chung phiên bản hồ sơ qua các tập. Kiểm khả năng truyền ảnh tham chiếu thực tế của runtime; prompt/seed giống nhau không bảo đảm đồng nhất khuôn mặt. Crop hoặc pan trên một ảnh không được tính là góc nhìn mới. Lựa chọn phương pháp khác rõ ràng của người dùng vẫn được ưu tiên.
 
 Khi người dùng yêu cầu dựng phim chuyển thể, dựng tiếp một tập, hoặc xuất bản Yokohama như tập 02, thực hiện [quy trình phim 16:9](references/phim-16x9.md) theo đầu ra đã yêu cầu. Nếu người dùng chỉ yêu cầu timeline, dừng ở dự án chỉnh sửa được và QA, tuyệt đối không render MP4. Chế độ chỉ dịch SRT và chế độ xuất phụ đề dọc tiếp tục dùng các mục tương ứng bên dưới.

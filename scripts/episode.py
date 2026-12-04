@@ -19,6 +19,7 @@ from validate_srt import parse_srt, validate
 from film_voice import engine, fetch, speech
 from film_picture import render, write_subs, plain
 from film_music import mix_music, measure_encoded
+from film_pacing import GapPacing
 
 ASSETS=SKILL/'assets'
 RATE=24000
@@ -89,6 +90,7 @@ def make_audio(project,source,base,port,cache,work,ff):
     cues=[]
     last=current=0
     voice=array('h')
+    pacing=GapPacing(project,source)
     for row,c in zip(rows,source):
         oa,ob=round(c.start/40),round(c.end/40)
         if oa<last or ob<=oa:
@@ -102,7 +104,7 @@ def make_audio(project,source,base,port,cache,work,ff):
                 raise ValueError(f'Unknown VOICEVOX name/style: {role}, {person}')
             if name not in names:names.append(name)
             data=speech(port,version,person,row.get('reading') or row['ja'],cache)
-        start=current+oa-last
+        start=current+pacing.keep(oa-last,before=c.ident,opening=not cues)
         hold=float(row.get('min_seconds',0))
         if hold<0 or not math.isfinite(hold):raise ValueError(f'Invalid min_seconds in cue {c.ident}')
         end=start+max(ob-oa,math.ceil((len(data)+FRAME)/FRAME),math.ceil(hold*25))
@@ -113,7 +115,12 @@ def make_audio(project,source,base,port,cache,work,ff):
         last,current=ob,end
     source_end=round(project.get('source_seconds',source[-1].end/1000)*25)
     if source_end<last:raise ValueError('source_seconds falls before the final cue')
-    total=current+source_end-last
+    total=current+pacing.keep(source_end-last)
+    if project.get('pacing') is not None:
+        cues[-1].update(source_end=source_end,timeline_end=total)
+        dump(work/'pacing-QA.json',dict(gaps=pacing.ledger,
+             removed_seconds=sum(g['source_frames']-g['kept_frames'] for g in pacing.ledger)/25,
+             source_frames=source_end,timeline_frames=total))
     voice.extend(array('h',[0])*(total*FRAME-len(voice)))
     peak=max(map(abs,voice),default=0)
     if peak:
@@ -181,6 +188,7 @@ def produce(args,runtime):
             for name in ('Dialogue.wav','Music.wav'):
                 shutil.copyfile(work/name,dest/name)
         dump(dest/'timeline.json',cues);dump(dest/'QA.json',report)
+        if (work/'pacing-QA.json').exists():shutil.copyfile(work/'pacing-QA.json',dest/'pacing-QA.json')
         dest.rename(out)
         print(json.dumps(report,ensure_ascii=False,indent=2))
 

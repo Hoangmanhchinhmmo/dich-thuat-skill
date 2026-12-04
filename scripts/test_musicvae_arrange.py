@@ -18,6 +18,12 @@ class ArrangementTests(unittest.TestCase):
   self.assertGreaterEqual(sum(n['origin']=='MusicVAE' for n in notes),6)
   self.assertTrue({'piano','cello','violin'}<=set(n['instrument'] for n in notes))
   self.assertTrue(all(0<=n['start']<20 and n['start']+n['duration']<=20.0001 for n in notes))
+ def test_compressed_gaps_and_tail_share_visual_mapping(self):
+  t=[dict(oa=25,ob=50,a=10,b=60),dict(oa=150,ob=175,a=80,b=105,source_end=225,timeline_end=130)]
+  from film_pacing import warp as visual_warp
+  for frame in range(226):self.assertEqual(warp(frame/25,t),visual_warp(frame,t)/25)
+  self.assertEqual(warp(4,t),2.8)
+  self.assertEqual(warp(9,t),5.2)
  def test_repeated_motif_changes_as_answering_phrase(self):
   notes,_=arrange({'mood':'longing'},self.sequence,20)
   melody=[n for n in notes if n['origin']=='MusicVAE']

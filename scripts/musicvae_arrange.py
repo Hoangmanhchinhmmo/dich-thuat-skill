@@ -6,6 +6,7 @@ from a mood keyword alone. All cue times in the plan are SOURCE seconds.
 import argparse, hashlib, json, math, struct, subprocess, wave
 from pathlib import Path
 import numpy as np
+from film_pacing import warp as warp_frames
 
 RATE=24000
 PROFILES={
@@ -27,12 +28,7 @@ PROFILES={
 def read(p):return json.loads(Path(p).read_text('utf-8-sig'))
 def write(p,x):Path(p).write_text(json.dumps(x,ensure_ascii=False,indent=2),encoding='utf8')
 def warp(seconds,cues):
- f=round(seconds*25);delta=0
- for c in cues:
-  if f<c['oa']:break
-  if f<c['ob']:return (c['a']+round((f-c['oa'])*(c['b']-c['a'])/(c['ob']-c['oa'])))/25
-  delta=c['b']-c['ob']
- return (f+delta)/25
+ return warp_frames(round(seconds*25),cues)/25
 def wav(path,data):
  if not np.isfinite(data).all() or np.max(np.abs(data),initial=0)>=1:raise ValueError('Nonfinite/clipped WAV')
  with wave.open(str(path),'wb') as w:

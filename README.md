@@ -10,6 +10,12 @@ Nhánh `feature/zimage-character-consistency` bổ sung [quy trình thiết kế
 
 ## Quy tắc đầu ra
 
+### Nhịp truyện tranh và Codex ImageGen
+
+[Quy trình nhịp truyện tranh](references/nhip-truyen-tranh.md) bổ sung ảnh theo lượt thoại, phản ứng và hành động, giữ nguyên nội dung và thứ tự tiết lộ. Giữ công cụ ảnh người dùng đã chọn, gồm Codex ImageGen; không tính crop thành góc nhìn mới. `pacing.mode=manga` rút khoảng ngoài cue với ngoại lệ có lý do và dùng chung ánh xạ thời gian cho hình, phụ đề, nhạc. Không bật `pacing` thì giữ nhịp cũ.
+
+Bản thử Tập 01 ngày 04/12/2026 tăng từ 9 lên 21 ảnh, 32 lên 38 cú cắt, giảm từ 215,12 xuống 133,08 giây; giữ nguyên 48 cue, 47 đoạn giọng và thứ tự sự kiện. Đã chạy 22 ca kiểm pacing/phối nhạc/MusicVAE, QA MP4/phụ đề và đối chiếu tín hiệu thoại cũ–mới; chưa nghe rà toàn tập độc lập. Phim và ảnh thử được giữ trong dự án local, không nằm trong repo skill.
+
 - Mặc định tạo timeline chỉnh sửa được trên CapCut PC; chỉ render khi người dùng yêu cầu rõ ràng.
 - Các tập của một phim nối theo thứ tự trong một timeline tổng. Giữ hình, thoại, nhạc và phụ đề trên các clip/track riêng.
 - Bỏ thẻ cuối tập “Còn tiếp / つづく / 未完待续”, bảo toàn câu thoại cuối và ripple đồng bộ mọi track. Giữ kết phim.
