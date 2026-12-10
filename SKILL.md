@@ -9,6 +9,8 @@ Thực hiện bản dịch hoàn chỉnh bằng khả năng ngôn ngữ của Co
 
 ## Dựng phim bằng CapCut PC
 
+Khi người dùng chọn **Qwen Image 2.1 local**, dùng [nhánh thử nghiệm RTX 3060 12 GB](references/qwen-image21-rtx3060.md). Profile thử là Qwen Image 2.1 **Turbo Q4_K_M**, encoder Qwen3-VL 8B Q4_K_M, VAE riêng 2.1, 8 bước và offload RAM. Kiểm ảnh thực tế, thời gian và VRAM; chỉ dùng ảnh đã duyệt. Giữ nguyên câu chuyện và nhịp manga đã chọn. Không coi việc tạo nhánh/thử model là yêu cầu dựng lại cả phim. Đây là lựa chọn thử nghiệm khi được yêu cầu, không tự thay công cụ của dự án khác.
+
 Khi dựng phim tranh, tăng số ảnh/góc máy hoặc rút khoảng lặng, đọc [nhịp truyện tranh và bảo toàn nội dung](references/nhip-truyen-tranh.md). Tạo góc nhìn mới theo sự kiện, không đếm crop thành ảnh mới; rút khoảng không thoại có kiểm hành động, giữ nguyên lời và thứ tự tiết lộ. Kế thừa công cụ ảnh và đầu ra người dùng đã chọn trong chat.
 
 Với chế độ Z-Image, thực hiện [nhân vật trước, nhiều góc máy sau](references/zimage-character-first.md). **Codex thiết kế hồ sơ, prompt và kiểm hình; Z-Image Turbo local sinh toàn bộ ảnh**, gồm cả bộ mẫu nhân vật. Tạo và kiểm bộ mẫu trước khi sinh cảnh hàng loạt, dùng chung phiên bản hồ sơ qua các tập. Kiểm khả năng truyền ảnh tham chiếu thực tế của runtime; prompt/seed giống nhau không bảo đảm đồng nhất khuôn mặt. Crop hoặc pan trên một ảnh không được tính là góc nhìn mới. Lựa chọn phương pháp khác rõ ràng của người dùng vẫn được ưu tiên.

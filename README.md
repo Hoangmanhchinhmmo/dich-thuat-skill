@@ -2,6 +2,10 @@
 
 Skill Codex cho dịch thuật, chuyển thể phụ đề Trung → Nhật, thoại VOICEVOX Nhật, phụ đề Nhật–Việt và dựng timeline CapCut PC bằng capcut-mate local.
 
+## Nhánh thử Qwen Image 2.1 / RTX 3060
+
+Nhánh `experiment/qwen-image-2.1-rtx3060` kế thừa `codex-imagegen`, thêm [profile Qwen Image 2.1 Turbo Q4_K_M](references/qwen-image21-rtx3060.md), tải model theo revision/SHA-256 và công cụ chạy thử có log thời gian/VRAM. Model, runtime và ảnh thử nằm ngoài Git. Đây là thử nghiệm local trên RTX 3060 **12 GB**; không áp cấu hình này cho bản 6 GB khi chưa đo lại.
+
 ## Nhánh Z-Image: nhân vật trước, nhiều góc máy sau
 
 Nhánh `feature/zimage-character-consistency` bổ sung [quy trình thiết kế nhân vật và nhiều góc máy](references/zimage-character-first.md). Codex thiết kế hồ sơ/prompt và kiểm hình; **Z-Image Turbo local sinh toàn bộ ảnh**, gồm bộ mẫu nhân vật. Kiểm một nhóm góc thử trước khi sinh hàng loạt, giữ hồ sơ chung qua các tập và phân biệt góc nhìn mới với crop.
@@ -28,7 +32,7 @@ Hướng dẫn chính: [SKILL.md](SKILL.md). Quy trình PC: [timeline](reference
 Trên máy chưa có thư mục skill:
 
 ```powershell
-git clone --branch feature/zimage-character-consistency https://github.com/Hoangmanhchinhmmo/dich-thuat-skill.git "$env:USERPROFILE\.codex\skills\dich-thuat"
+git clone --branch experiment/qwen-image-2.1-rtx3060 https://github.com/Hoangmanhchinhmmo/dich-thuat-skill.git "$env:USERPROFILE\.codex\skills\dich-thuat"
 ```
 
 Repo riêng tư cần quyền truy cập tài khoản GitHub. Nếu thư mục đã tồn tại, sao lưu/đối chiếu trước; không chép đè cấu hình hoặc thay đổi local.
