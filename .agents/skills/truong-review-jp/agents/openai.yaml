@@ -1,0 +1,4 @@
+interface:
+  display_name: "Truong Review · Trung sang Nhật"
+  short_description: "Chuyển thể phim Trung sang Nhật và lồng tiếng VOICEVOX"
+  default_prompt: "Dùng $truong-review-jp chuyển thể một tập phim Trung sang tiếng Nhật và xuất MP4 lồng tiếng VOICEVOX."
